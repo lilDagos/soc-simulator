@@ -233,6 +233,9 @@ export default function MainMenu({ theme, t, onStart, onThemeChange }: MainMenuP
               Simulatore interattivo di Security Operations Center.<br />
               Scegli uno scenario e il livello di difficoltà per iniziare.
             </p>
+            <div className={`mt-5 p-3 sm:px-4 text-[10px] sm:text-[11px] border border-current/20 rounded-lg bg-white/5 text-center max-w-xl shadow-sm ${t.primaryDim}`}>
+              <strong>⚠️ DISCLAIMER:</strong> Progetto a scopo formativo. Lo strumento principale del simulatore è il chatbot situato all'interno del <strong>SOC Terminal</strong>. Ogni interazione, scenario e contenuto generato all'interno dell'applicazione è interamente elaborato dall'intelligenza artificiale di <strong>Google Gemini</strong>.
+            </div>
           </motion.div>
 
           {/* Scenario Selection */}
