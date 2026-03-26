@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* ===== GLOBAL RESET ===== */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; overflow: hidden; font-family: 'Courier New', monospace; }
+
+/* ===== GLITCH TEXT ANIMATION ===== */
+@keyframes glitch {
+  0%, 100% { text-shadow: 2px 0 #0f0, -2px 0 #f00; }
+  25% { text-shadow: -2px -1px #0f0, 2px 1px #f00; }
+  50% { text-shadow: 1px 2px #0f0, -1px -2px #f00; }
+  75% { text-shadow: -1px 1px #0f0, 1px -1px #f00; }
+}
+.animate-glitch { animation: glitch 2s infinite; }
+
+/* ===== SCANLINE OVERLAY ===== */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+.scanline-overlay::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(255,255,255,0.03);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===== PULSE GLOW ===== */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 5px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor, 0 0 40px currentColor; }
+}
+.animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+
+/* ===== GRID BACKGROUND FOR DESKTOP ===== */
+.desktop-grid-bg {
+  background-color: #2c001e;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+    url('/ubuntu-bg.png');
+  background-size: 40px 40px, 40px 40px, cover;
+  background-position: center center, center center, center center;
+  background-repeat: repeat, repeat, no-repeat;
+}
+
+/* ===== TASKBAR ===== */
+.taskbar-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ===== WINDOW DRAGGABLE ===== */
+.window-titlebar { cursor: grab; user-select: none; }
+.window-titlebar:active { cursor: grabbing; }
+
+/* ===== TYPING CURSOR ===== */
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.blink-cursor::after {
+  content: '█';
+  animation: blink-cursor 1s step-end infinite;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+/* ===== FADE IN ANIMATION ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+
+/* ===== FLOATING ANIMATION ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* ===== PROGRESS BAR ANIMATION ===== */
+@keyframes progress-stripe {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+.progress-animated {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.15) 25%, transparent 25%,
+    transparent 50%, rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.15) 75%, transparent 75%
+  );
+  background-size: 40px 40px;
+  animation: progress-stripe 1s linear infinite;
+}
+
+/* ===== LOG LINE FLOW ===== */
+@keyframes log-appear {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.log-line-appear { animation: log-appear 0.3s ease-out forwards; }
